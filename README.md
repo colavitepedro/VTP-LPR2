@@ -73,5 +73,5 @@ Arquitetura em camadas (MVC) com separação entre Controllers, Services e Model
 
 ## 📄 Licença
 
-Projeto acadêmico - IFSP Votuporanga © 2024
+Projeto acadêmico - IFSP Votuporanga © 2025
 
