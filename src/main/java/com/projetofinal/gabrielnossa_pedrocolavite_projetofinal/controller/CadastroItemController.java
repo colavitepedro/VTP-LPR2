@@ -1,15 +1,6 @@
-package com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller;             );
-        comboStatus.setValue("Planejado");
-        
-        comboTipo.setOnAction(event -> configurarVisibilidadeCampos());
-    }
+package com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller;
 
-    private void configurarVisibilidadeCampos() {    comboStatus.setValue("Planejado");
-        
-        comboTipo.setOnAction(event -> configurarVisibilidadeCampos());
-    }
-
-    private void configurarVisibilidadeCampos() {om.projetofinal.gabrielnossa_pedrocolavite_projetofinal.App;
+import com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.App;
 import com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.exception.RegraNegocioException;
 import com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.model.*;
 import com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.service.CatalogoService;
@@ -87,13 +78,9 @@ public class CadastroItemController {
         ));
         comboStatus.setValue("Planejado");
         
-        // Listener para mostrar/ocultar campos baseado no tipo
         comboTipo.setOnAction(event -> configurarVisibilidadeCampos());
     }
 
-    /**
-     * Configura a visibilidade dos campos específicos de cada tipo.
-     */
     private void configurarVisibilidadeCampos() {
         String tipo = comboTipo.getValue();
         
