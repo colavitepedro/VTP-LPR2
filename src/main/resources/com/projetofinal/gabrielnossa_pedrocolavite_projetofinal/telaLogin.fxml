@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller.LoginController"
+            styleClass="login-container" stylesheets="@styles.css">
+    
+    <top>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="25.0" left="30.0" bottom="20.0"/>
+            </padding>
+            <ImageView fitWidth="280.0" preserveRatio="true" styleClass="logo-image">
+                <image>
+                    <Image url="@Narrarium.png"/>
+                </image>
+            </ImageView>
+        </HBox>
+    </top>
+    
+    <center>
+        <VBox alignment="TOP_CENTER">
+            <padding>
+                <Insets top="1.0"/>
+            </padding>
+            <VBox spacing="18.0" minWidth="400.0" maxWidth="400.0" styleClass="login-panel">
+                <padding>
+                    <Insets bottom="35.0" left="35.0" right="35.0" top="35.0"/>
+                </padding>
+                
+                <Label text="🔐 Fazer Login" styleClass="login-form-title" style="-fx-font-size: 22px;"/>
+                
+                <Separator style="-fx-padding: 0 0 5 0;"/>
+                
+                <VBox spacing="8.0">
+                    <Label text="Usuário:" styleClass="login-label-large" style="-fx-font-size: 14px;"/>
+                    <TextField fx:id="txtEmail" promptText="Digite seu usuário ou email" 
+                              prefHeight="42.0" styleClass="login-input" style="-fx-font-size: 14px;"/>
+                </VBox>
+                
+                <VBox spacing="8.0">
+                    <Label text="Senha:" styleClass="login-label-large" style="-fx-font-size: 14px;"/>
+                    <PasswordField fx:id="txtSenha" promptText="Digite sua senha" 
+                                  prefHeight="42.0" styleClass="login-input" style="-fx-font-size: 14px;"/>
+                </VBox>
+                
+                <Label fx:id="lblMensagem" styleClass="label-error" wrapText="true" minHeight="20.0"/>
+                
+                <Region prefHeight="5.0"/>
+                
+                <VBox spacing="12.0">
+                    <Button fx:id="btnLogin" text="🚀 Entrar" onAction="#handleLogin" 
+                           prefHeight="48.0" maxWidth="Infinity" styleClass="login-button-large"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                    
+                    <Button fx:id="btnCadastrar" text="📝 Criar Nova Conta" onAction="#handleCadastrar" 
+                           prefHeight="48.0" maxWidth="Infinity" styleClass="login-button-secondary-large"
+                           style="-fx-font-size: 14px;"/>
+                </VBox>
+                
+            </VBox>
+        </VBox>
+    </center>
+    
+</BorderPane>

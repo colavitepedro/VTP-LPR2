@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller.AdicionarLivroController"
+            stylesheets="@styles.css" styleClass="root">
+    
+    <top>
+        <VBox styleClass="header">
+            <padding>
+                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0"/>
+            </padding>
+            
+            <Label text="📚 Adicionar Livro" styleClass="header-title" style="-fx-font-size: 16px;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="12.0" styleClass="content-panel">
+                <padding>
+                    <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+                </padding>
+                
+                <Label text="Informações do Livro" styleClass="label-section" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                
+                <Separator/>
+                
+                <GridPane hgap="15.0" vgap="10.0">
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0">
+                        <Label text="Título:*" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtTitulo" promptText="Digite o título do livro" 
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Autor:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtAutor" promptText="Nome do autor"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Editora:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtEditora" promptText="Nome da editora"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label text="Gênero:*" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="comboGenero" maxWidth="Infinity" promptText="Selecione o gênero"
+                                style="-fx-pref-height: 32px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label text="Status:*" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="comboStatus" maxWidth="Infinity"
+                                style="-fx-pref-height: 32px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <Label text="Ano de Publicação:*" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtAno" promptText="Ex: 2024"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                        <Label text="ISBN:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtIsbn" promptText="Ex: 978-3-16-148410-0"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                        <Label text="Número de Páginas:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtNumeroPaginas" promptText="Ex: 350"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                        <Label text="Páginas Lidas:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtPaginasLidas" promptText="Ex: 150"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                        <Label text="Avaliação (0-10):" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtAvaliacao" promptText="Ex: 8.5"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0"/>
+                        <ColumnConstraints percentWidth="50.0"/>
+                    </columnConstraints>
+                </GridPane>
+                
+                <VBox spacing="4.0">
+                    <Label text="Observações:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <TextArea fx:id="txtObservacoes" 
+                            promptText="Comentários, notas ou impressões sobre o livro..." 
+                            prefRowCount="3"
+                            style="-fx-font-size: 11px;"/>
+                </VBox>
+                
+                <VBox spacing="4.0">
+                    <Label text="Imagem de Capa (opcional):" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <HBox spacing="8.0">
+                        <TextField fx:id="txtImagemUrl" 
+                                 promptText="URL da imagem ou caminho do arquivo" 
+                                 HBox.hgrow="ALWAYS"
+                                 style="-fx-pref-height: 32px; -fx-font-size: 11px;"/>
+                        <Button text="📁 Procurar..." onAction="#handleProcurarImagem" 
+                               prefWidth="110" prefHeight="32"
+                               style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <Label text="💡 Cole uma URL de imagem ou clique em 'Procurar' para selecionar um arquivo local" 
+                         style="-fx-text-fill: #7F8C8D; -fx-font-size: 10px; -fx-font-style: italic;"/>
+                </VBox>
+                
+                <Separator style="-fx-padding: 5 0;"/>
+                
+                <Label text="* Campos obrigatórios" styleClass="label-hint" style="-fx-font-size: 11px; -fx-font-style: italic;"/>
+                
+                <HBox spacing="12.0" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                    <Button text="✓ Salvar Livro" onAction="#handleSalvar" 
+                          prefWidth="150.0" prefHeight="38" 
+                          styleClass="button-success"
+                          style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+                    
+                    <Button text="✕ Cancelar" onAction="#handleCancelar" 
+                          prefWidth="150.0" prefHeight="38"
+                          styleClass="button-secondary"
+                          style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

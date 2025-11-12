@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller.CadastroItemController"
+            style="-fx-background-color: #ECF0F1;">
+    
+    <top>
+        <VBox style="-fx-background-color: #2C3E50;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+            </padding>
+            
+            <Label text="Adicionar Novo Item" textFill="#ECF0F1">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10;">
+                <padding>
+                    <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+                </padding>
+                
+                <VBox spacing="5.0">
+                    <Label text="Tipo de Item:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="comboTipo" prefWidth="300.0"/>
+                </VBox>
+                
+                <Separator/>
+                
+                <Label text="Informações Gerais" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                
+                <GridPane hgap="15.0" vgap="10.0">
+                    <Label text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtTitulo" promptText="Digite o título" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300.0"/>
+                    
+                    <Label text="Gênero:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtGenero" promptText="Ação, Drama, Ficção, etc." 
+                              GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300.0"/>
+                    
+                    <Label text="Ano de Lançamento:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtAnoLancamento" promptText="Ex: 2024" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300.0"/>
+                    
+                    <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <ComboBox fx:id="comboStatus" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300.0"/>
+                    
+                    <Label text="Avaliação (0-10):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="txtAvaliacao" promptText="Ex: 8.5" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300.0"/>
+                </GridPane>
+                
+                <Separator/>
+                
+                <Label text="Informações do Filme" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                
+                <GridPane hgap="15.0" vgap="10.0">
+                    <Label text="Duração (minutos):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtDuracao" promptText="Ex: 120" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300.0"/>
+                    
+                    <Label text="Diretor:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtDiretor" promptText="Nome do diretor" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300.0"/>
+                </GridPane>
+                
+                <Label text="Informações da Série" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                
+                <GridPane hgap="15.0" vgap="10.0">
+                    <Label text="Número de Temporadas:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtTemporadas" promptText="Ex: 3" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300.0"/>
+                    
+                    <Label text="Episódios Totais:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtEpisodiosTotais" promptText="Ex: 24" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300.0"/>
+                    
+                    <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtPlataforma" promptText="Netflix, Prime Video, etc." 
+                              GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300.0"/>
+                </GridPane>
+                
+                <Label text="Informações do Livro" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+                
+                <GridPane hgap="15.0" vgap="10.0">
+                    <Label text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtAutor" promptText="Nome do autor" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300.0"/>
+                    
+                    <Label text="Número de Páginas:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNumeroPaginas" promptText="Ex: 350" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300.0"/>
+                    
+                    <Label text="Editora:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtEditora" promptText="Nome da editora" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300.0"/>
+                </GridPane>
+                
+                <Separator/>
+                
+                <VBox spacing="5.0">
+                    <Label text="Observações:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtObservacoes" promptText="Comentários, notas pessoais, etc." 
+                             prefRowCount="4" wrapText="true"/>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="15.0" alignment="CENTER" style="-fx-background-color: #34495E; -fx-padding: 15;">
+            <Button text="Salvar" onAction="#handleSalvar" prefWidth="150.0"
+                   style="-fx-background-color: #2ECC71; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-font-size: 14;"/>
+            
+            <Button text="Cancelar" onAction="#handleCancelar" prefWidth="150.0"
+                   style="-fx-background-color: #95A5A6; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 14;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

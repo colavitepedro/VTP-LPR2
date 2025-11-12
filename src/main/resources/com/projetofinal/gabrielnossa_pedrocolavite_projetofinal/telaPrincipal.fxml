@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller.PrincipalController"
+            styleClass="root" stylesheets="@styles.css">
+    
+    <left>
+        <VBox spacing="20.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="20.0" left="15.0" right="15.0" top="20.0"/>
+            </padding>
+            
+            <VBox alignment="CENTER" spacing="5.0">
+                <ImageView fitWidth="220.0" preserveRatio="true" styleClass="logo-image">
+                    <image>
+                        <Image url="@Narrarium.png"/>
+                    </image>
+                </ImageView>
+            </VBox>
+            
+            <Separator/>
+            
+            <VBox spacing="8.0" styleClass="sidebar-user-panel">
+                <padding>
+                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                </padding>
+                <Label text="👤 Usuário" styleClass="sidebar-label"/>
+                <Label fx:id="lblUsuario" wrapText="true" styleClass="sidebar-user-name"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <VBox spacing="12.0">
+                <Label text="ADICIONAR" styleClass="sidebar-section"/>
+                
+                <Button text="🎬 Filme" onAction="#handleAdicionarFilme" 
+                       styleClass="sidebar-button" maxWidth="Infinity"/>
+                
+                <Button text="📺 Série" onAction="#handleAdicionarSerie" 
+                       styleClass="sidebar-button" maxWidth="Infinity"/>
+                
+                <Button text="� Livro" onAction="#handleAdicionarLivro" 
+                       styleClass="sidebar-button" maxWidth="Infinity"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <VBox spacing="10.0" styleClass="sidebar-stats-panel">
+                <padding>
+                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                </padding>
+                <Label text="📊 ESTATÍSTICAS" styleClass="sidebar-section"/>
+                <Label fx:id="lblTotalItens" text="Total: 0" wrapText="true" styleClass="sidebar-stats"/>
+                <Label fx:id="lblFilmes" text="🎬 Filmes: 0" wrapText="true" styleClass="sidebar-stats"/>
+                <Label fx:id="lblSeries" text="📺 Séries: 0" wrapText="true" styleClass="sidebar-stats"/>
+                <Label fx:id="lblLivros" text="📚 Livros: 0" wrapText="true" styleClass="sidebar-stats"/>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Button text="⎋ Logout" onAction="#handleLogout" 
+                   styleClass="button-logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Label text="📚 Meu Catálogo" styleClass="content-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            
+            <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="toolbar">
+                <padding>
+                    <Insets bottom="10.0" left="15.0" right="15.0" top="10.0"/>
+                </padding>
+                
+                <Button text="✎" onAction="#handleEditarItem" styleClass="button-edit">
+                    <tooltip>
+                        <Tooltip text="Editar item selecionado"/>
+                    </tooltip>
+                </Button>
+                
+                <Button text="🗑" onAction="#handleRemoverItem" styleClass="button-delete">
+                    <tooltip>
+                        <Tooltip text="Remover item selecionado"/>
+                    </tooltip>
+                </Button>
+                
+                <Button text="�" onAction="#handleGerarRelatorio" styleClass="button-report">
+                    <tooltip>
+                        <Tooltip text="Gerar relatório"/>
+                    </tooltip>
+                </Button>
+                
+                <Separator orientation="VERTICAL"/>
+                
+                <Label text="Filtrar:" styleClass="label-bold"/>
+                <ComboBox fx:id="comboFiltroTipo" onAction="#handleFiltrarPorTipo" prefWidth="130.0"/>
+                
+                <Separator orientation="VERTICAL"/>
+                
+                <Label text="Visualização:" styleClass="label-bold"/>
+                <ToggleButton fx:id="btnVisualizacaoLista" text="☰" selected="true" onAction="#handleModoLista">
+                    <tooltip>
+                        <Tooltip text="Visualização em lista"/>
+                    </tooltip>
+                </ToggleButton>
+                <ToggleButton fx:id="btnVisualizacaoGrade" text="⊞" onAction="#handleModoGrade">
+                    <tooltip>
+                        <Tooltip text="Visualização em grade"/>
+                    </tooltip>
+                </ToggleButton>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <TextField fx:id="txtBusca" promptText="🔍 Buscar por título..." prefWidth="220.0"/>
+                <Button text="🔍" onAction="#handleBuscar" styleClass="button-search">
+                    <tooltip>
+                        <Tooltip text="Buscar"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+            
+            <TableView fx:id="tableItens" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="200.0"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80.0"/>
+                    <TableColumn fx:id="colGenero" text="Gênero" prefWidth="100.0"/>
+                    <TableColumn fx:id="colAno" text="Ano" prefWidth="60.0"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="100.0"/>
+                    <TableColumn fx:id="colAvaliacao" text="Avaliação" prefWidth="80.0"/>
+                    <TableColumn fx:id="colProgresso" text="Progresso" prefWidth="120.0"/>
+                    <TableColumn fx:id="colObservacoes" text="Observações" prefWidth="200.0"/>
+                </columns>
+            </TableView>
+            
+            <ScrollPane fx:id="scrollGrade" fitToWidth="true" VBox.vgrow="ALWAYS" visible="false" managed="false">
+                <content>
+                    <javafx.scene.layout.TilePane fx:id="tilePane" hgap="15.0" vgap="15.0" 
+                                                   prefColumns="4" alignment="TOP_LEFT"
+                                                   style="-fx-padding: 10;">
+                    </javafx.scene.layout.TilePane>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+    
+</BorderPane>

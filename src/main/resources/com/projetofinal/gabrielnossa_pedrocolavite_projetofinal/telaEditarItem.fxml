@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.projetofinal.gabrielnossa_pedrocolavite_projetofinal.controller.EditarItemController"
+            stylesheets="@styles.css" styleClass="root">
+    
+    <top>
+        <VBox styleClass="header">
+            <padding>
+                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0"/>
+            </padding>
+            
+            <Label text="✏️ Editar Item" styleClass="header-title" style="-fx-font-size: 16px;"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="10.0" styleClass="content-panel">
+                <padding>
+                    <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+                </padding>
+                
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <Label text="Tipo do Item:" styleClass="label-bold" style="-fx-font-size: 12px;"/>
+                    <Label fx:id="lblTipoItem" text="" styleClass="label-subtitle" style="-fx-font-size: 12px;"/>
+                </HBox>
+                
+                <Separator/>
+                
+                <Label text="Informações Gerais" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                
+                <VBox spacing="4.0">
+                    <Label text="Título:*" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="txtTitulo" promptText="Digite o título" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                </VBox>
+                
+                <VBox spacing="4.0">
+                    <Label text="Gênero:*" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="comboGenero" prefWidth="300.0" editable="false" style="-fx-pref-height: 32px;"/>
+                </VBox>
+                
+                <HBox spacing="12.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Ano de Lançamento:*" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtAno" promptText="Ex: 2024" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Avaliação (0-10):" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtAvaliacao" promptText="Ex: 8.5" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                </HBox>
+                
+                <VBox spacing="4.0">
+                    <Label text="Status:*" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <ComboBox fx:id="comboStatus" prefWidth="300.0" style="-fx-pref-height: 32px;"/>
+                </VBox>
+                
+                <VBox spacing="4.0">
+                    <Label text="Observações:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtObservacoes" promptText="Comentários adicionais..." prefRowCount="3" style="-fx-font-size: 11px;"/>
+                </VBox>
+                
+                <VBox spacing="4.0">
+                    <Label text="URL da Imagem de Capa (opcional):" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <HBox spacing="8.0">
+                        <TextField fx:id="txtImagemUrl" promptText="URL ou caminho do arquivo" HBox.hgrow="ALWAYS" style="-fx-pref-height: 32px; -fx-font-size: 11px;"/>
+                        <Button text="📁 Procurar..." onAction="#handleProcurarImagem" prefWidth="110" prefHeight="32"
+                               style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <Label text="💡 Cole uma URL ou clique em 'Procurar' para selecionar um arquivo" style="-fx-text-fill: #7F8C8D; -fx-font-size: 10px; -fx-font-style: italic;"/>
+                </VBox>
+                
+                <Separator style="-fx-padding: 3 0;"/>
+                
+                <VBox fx:id="camposFilme" spacing="10.0" managed="false" visible="false">
+                    <Label text="Informações do Filme" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    
+                    <VBox spacing="4.0">
+                        <Label text="Diretor:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtDiretor" promptText="Nome do diretor" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <HBox spacing="12.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Duração (minutos):" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtDuracao" promptText="Ex: 120" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                            <Label text="Assistido:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <CheckBox fx:id="chkAssistido" text="Sim" style="-fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+                <VBox fx:id="camposSerie" spacing="10.0" managed="false" visible="false">
+                    <Label text="Informações da Série" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    
+                    <VBox spacing="4.0">
+                        <Label text="Plataforma:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtPlataforma" promptText="Ex: Netflix, Prime Video" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <HBox spacing="12.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Número de Temporadas:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtTemporadas" promptText="Ex: 5" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Episódios Totais:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtEpisodiosTotais" promptText="Ex: 50" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <VBox spacing="4.0">
+                        <Label text="Episódios Assistidos:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtEpisodiosAssistidos" promptText="Ex: 25" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                </VBox>
+                
+                <VBox fx:id="camposLivro" spacing="10.0" managed="false" visible="false">
+                    <Label text="Informações do Livro" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    
+                    <VBox spacing="4.0">
+                        <Label text="Autor:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtAutor" promptText="Nome do autor" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                    </VBox>
+                    
+                    <HBox spacing="12.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Editora:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtEditora" promptText="Nome da editora" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="ISBN:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtIsbn" promptText="Ex: 978-3-16-148410-0" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox spacing="12.0">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Número de Páginas:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtNumeroPaginas" promptText="Ex: 350" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <Label text="Páginas Lidas:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtPaginasLidas" promptText="Ex: 150" style="-fx-pref-height: 32px; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+                <Separator style="-fx-padding: 5 0;"/>
+                
+                <HBox spacing="12.0" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                    <Button text="💾 Salvar Alterações" onAction="#handleSalvar" prefWidth="150.0" prefHeight="38" styleClass="button-success" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+                    
+                    <Button text="✕ Cancelar" onAction="#handleCancelar" prefWidth="150.0" prefHeight="38" styleClass="button-secondary" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>
