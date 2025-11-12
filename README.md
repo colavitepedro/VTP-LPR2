@@ -20,7 +20,7 @@ Sistema desktop para organizar e acompanhar filmes, séries e livros.
 
 **Projeto acadêmico** - Linguagem de Programação II | IFSP Votuporanga
 
-**Autores:** [Gabriel Nossa](https://github.com/gabrielnossa) • [Pedro Colavite](https://github.com/colavitepedro)
+**Autores:** [Gabriel Nossa]((https://github.com/GabaNss)) • [Pedro Colavite](https://github.com/colavitepedro)
 
 <br>
 
